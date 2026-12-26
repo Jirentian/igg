@@ -22,3 +22,4 @@ rules:
   - DOMAIN-SUFFIX,museapp.com,openAI
   - DOMAIN-SUFFIX,choosemuse.com,openAI
   - DOMAIN-SUFFIX,interaxon.ca,openAI
+  - DOMAIN-SUFFIX,api.airumo.cn,openAI
