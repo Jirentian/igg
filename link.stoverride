@@ -1,0 +1,24 @@
+name: Muse 分流规则
+desc: 固定将 Muse 与 Meta AI 相关域名分流至 openAI 策略组，并拦截豆包遥测与 play.googleapis.com
+category: 分流规则
+icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Facebook.png
+
+rules:
+  # 拦截规则（置于代理规则前，避免落入 IGG 的 google 关键词代理）
+  - DOMAIN-SUFFIX,play.googleapis.com,REJECT
+  - DOMAIN,mcs.doubao.com,REJECT
+  - DOMAIN,logifier.doubao.com,REJECT
+  - DOMAIN,opt.doubao.com,REJECT
+  - DOMAIN,lf3-short.ibytedapm.com,REJECT
+  - DOMAIN,pc-mon.zijieapi.com,REJECT
+
+  # Muse 与 Meta AI 分流（避免 IGG 订阅自动更新覆盖）
+  - DOMAIN-SUFFIX,muse.ai,openAI
+  - DOMAIN-SUFFIX,meta.ai,openAI
+  - DOMAIN-SUFFIX,meta.com,openAI
+  - DOMAIN-SUFFIX,metaaivm.com,openAI
+  - DOMAIN-SUFFIX,metaaiusercontent.com,openAI
+  - DOMAIN-KEYWORD,metaai,openAI
+  - DOMAIN-SUFFIX,museapp.com,openAI
+  - DOMAIN-SUFFIX,choosemuse.com,openAI
+  - DOMAIN-SUFFIX,interaxon.ca,openAI
